@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
+        android:name=".App"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -20,16 +21,28 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".PRESENTATION.onboarding.OnboardingActivity" android:exported="false" />
-        <activity android:name=".PRESENTATION.login.LoginActivity" android:exported="false" />
-        <activity android:name=".PRESENTATION.registration.RegistrationActivity" android:exported="false" />
-        <activity android:name=".PRESENTATION.landing.LandingActivity" android:exported="false" />
-        <activity android:name=".PRESENTATION.menu.SideMenuActivity" android:exported="false" />
-        <activity android:name=".PRESENTATION.shedule.ScheduleGameActivity" android:exported="false" />
+        <activity
+            android:name=".PRESENTATION.onboarding.OnboardingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PRESENTATION.login.LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PRESENTATION.registration.RegistrationActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PRESENTATION.landing.LandingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PRESENTATION.menu.SideMenuActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PRESENTATION.shedule.ScheduleGameActivity"
+            android:exported="false" />
         <activity
             android:name=".PRESENTATION.success.SuccessScheduleActivity"
-            android:theme="@style/Theme.Chempik.Overlay"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.Chempik.Overlay" />
     </application>
 
 </manifest>
