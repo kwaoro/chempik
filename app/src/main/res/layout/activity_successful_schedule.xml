@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/successRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#B2FA5075"
+    tools:context=".PRESENTATION.success.SuccessScheduleActivity">
+
+    <!-- Кнопка закрытия (26×26, правый верхний угол) -->
+
+    <!-- Кружок с галочкой -->
+    <ImageView
+        android:id="@+id/btnClose"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:layout_marginTop="44dp"
+        android:layout_marginEnd="52dp"
+        android:contentDescription="Close"
+        android:src="@drawable/close_wh_ic"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/ivSuccessCheck"
+        android:layout_width="132dp"
+        android:layout_height="132dp"
+        android:layout_marginTop="110dp"
+        android:contentDescription="@null"
+        android:src="@drawable/success"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvSuccessTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:gravity="center"
+        android:lineSpacingExtra="6dp"
+        android:text="Published\nSuccessful"
+        android:fontFamily="@font/extrabold"
+        android:textColor="@color/white"
+        android:textSize="22sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/ivSuccessCheck" />
+
+    <TextView
+        android:id="@+id/tvSuccessSubtitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="52dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="52dp"
+        android:gravity="center"
+        android:lineSpacingExtra="4dp"
+        android:text="Wanna change/edit your scheduled game before it begins?"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvSuccessTitle" />
+
+    <!-- Кнопка Statistics — библиотечная, текст меняем в коде -->
+    <FrameLayout
+        android:id="@+id/btnStatisticsContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="52dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginEnd="52dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvSuccessSubtitle">
+
+        <include
+            android:id="@+id/btnStatisticsInclude"
+            layout="@layout/view_primary_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Chempik</string>
+
+        <string name="reg_title">Create Account</string>
+        <string name="reg_subtitle">Hi, kindly fill in the form to proceed combat</string>
+        <string name="reg_phone_prefix">+234</string>
+        <string name="reg_phone_hint">Your Phone</string>
+        <string name="reg_already_have_account">Already have an account?</string>
+        <string name="reg_login">Login</string>
+    <string name="skip"><u>Skip</u></string>
+    <string name="menu">Меню</string>
+    <string name="logo">Store Stellair</string>
+    <string name="show_password">Show password</string>
+
+</resources>
