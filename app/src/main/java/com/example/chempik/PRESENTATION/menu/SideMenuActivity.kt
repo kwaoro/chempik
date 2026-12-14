@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.chempik.PRESENTATION.login.LoginActivity
 import com.example.chempik.R
 import com.example.chempik.DATA.repository.AuthRepositoryImpl
+import com.example.chempik.PRESENTATION.discover.DiscoverActivity
 import com.example.chempik.PRESENTATION.shedule.ScheduleGameActivity
 
 class SideMenuActivity : AppCompatActivity() {
@@ -41,7 +42,10 @@ class SideMenuActivity : AppCompatActivity() {
         }
         setupItem(R.id.menuMyProfile, "My Profile")
         setupItem(R.id.menuStatistics, "Statistics")
-        setupItem(R.id.menuDiscover, "Discover Combat")
+        findViewById<View>(R.id.menuDiscover).setOnClickListener {
+            Log.i("SideMenuActivity", "Событие: Нажат пункт DiscoverCombat")
+            startActivity(Intent(this, DiscoverActivity::class.java))
+        }
         setupItem(R.id.menuChat, "Chat")
         setupItem(R.id.menuLanguage, "Change Language")
         setupItem(R.id.menuAppSkin, "Change App Skin")
