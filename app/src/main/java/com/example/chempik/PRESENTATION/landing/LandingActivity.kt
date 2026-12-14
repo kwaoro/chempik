@@ -16,6 +16,8 @@ import com.example.chempik.PRESENTATION.shedule.ScheduleGameActivity
 import com.example.chempik.R
 import com.example.uikit2.R as UIKitR
 import android.widget.ImageButton
+import com.example.chempik.PRESENTATION.discover.DiscoverActivity
+
 class LandingActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -75,7 +77,7 @@ class LandingActivity : AppCompatActivity() {
         // Клик по карточкам
         setupCardClick(R.id.cardSchedule, "Schedule", goSchedule = true)
         setupCardClick(R.id.cardStatistics, "Statistics")
-        setupCardClick(R.id.cardDiscover, "Discover Combats")
+        setupCardClick(R.id.cardDiscover, "Discover Combats", goDiscover = true)
         setupCardClick(R.id.cardMessage, "Message Players")
 
         // Нижний бар: кнопки живут внутри include, поэтому ищем через него
@@ -102,7 +104,7 @@ class LandingActivity : AppCompatActivity() {
             Toast.makeText(this, "Statistics — в разработке", Toast.LENGTH_SHORT).show()
         }
         bottomBar.findViewById<View>(UIKitR.id.btnDiscover).setOnClickListener {
-            Toast.makeText(this, "Discover — в разработке", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, DiscoverActivity::class.java))
         }
         bottomBar.findViewById<View>(UIKitR.id.btnChat).setOnClickListener {
             Toast.makeText(this, "Chat — в разработке", Toast.LENGTH_SHORT).show()
@@ -144,15 +146,20 @@ class LandingActivity : AppCompatActivity() {
     private fun dp(value: Int): Int =
         (value * resources.displayMetrics.density).toInt()
 
-    private fun setupCardClick(cardId: Int, cardName: String, goSchedule: Boolean = false) {
+    private fun setupCardClick(
+        cardId: Int,
+        cardName: String,
+        goSchedule: Boolean = false,
+        goDiscover: Boolean = false
+    ) {
         findViewById<View>(cardId).setOnClickListener {
             Log.i("LandingActivity", "Событие: Нажата карточка $cardName")
             when {
                 goSchedule -> startActivity(Intent(this, ScheduleGameActivity::class.java))
+                goDiscover -> startActivity(Intent(this, DiscoverActivity::class.java))
                 else -> Toast.makeText(this, "$cardName — в разработке", Toast.LENGTH_SHORT).show()
             }
         }
-
     }
 
     override fun onStart() { super.onStart(); Log.i("LandingActivity", "onStart вызван") }

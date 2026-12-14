@@ -43,6 +43,9 @@
             android:name=".PRESENTATION.success.SuccessScheduleActivity"
             android:exported="false"
             android:theme="@style/Theme.Chempik.Overlay" />
+        <activity
+            android:name=".PRESENTATION.discover.DiscoverActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
