@@ -18,7 +18,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.chempik.R
 import com.example.chempik.PRESENTATION.login.LoginActivity
-
+import com.example.chempik.DATA.repository.AuthRepositoryImpl
 class RegistrationActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -86,20 +86,18 @@ class RegistrationActivity : AppCompatActivity() {
             password != confirmPassword ->
                 showMessage("Passwords do not match")
             else -> {
-                Log.i("RegistrationActivity", "Регистрация: поля валидны, сохраняем пользователя")
-                getSharedPreferences("app_prefs", MODE_PRIVATE)
-                    .edit()
-                    .putString("user_user_name", userName)
-                    .putString("user_email", email)
-                    .putString("user_password", password)
-                    .apply()
+                Log.i("RegistrationActivity", "Регистрация: поля валидны, сохраняем аккаунт")
+                val repository = AuthRepositoryImpl(applicationContext)
 
-                showMessage("Account created successfully! Welcome, $userName")
-
-                Handler(Looper.getMainLooper()).postDelayed({
-                    startActivity(Intent(this, LoginActivity::class.java))
-                    finish()
-                }, 1500)
+                if (repository.register(fullName, userName, email, phone, password)) {
+                    showMessage("Account created successfully! Welcome, $userName")
+                    Handler(Looper.getMainLooper()).postDelayed({
+                        startActivity(Intent(this, LoginActivity::class.java))
+                        finish()
+                    }, 1500)
+                } else {
+                    showMessage("Email is already registered. Please log in")
+                }
             }
         }
     }

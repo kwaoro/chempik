@@ -13,7 +13,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.chempik.PRESENTATION.landing.LandingActivity
 import com.example.chempik.PRESENTATION.registration.RegistrationActivity
 import com.example.chempik.R
-
+import com.example.chempik.DATA.repository.AuthRepositoryImpl
 class LoginActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -80,18 +80,18 @@ class LoginActivity : AppCompatActivity() {
             }
 
             // --- Проверка зарегистрированного аккаунта ---
-            val prefs = getSharedPreferences("app_prefs", MODE_PRIVATE)
-            val savedEmail = prefs.getString("user_email", null)
-            val savedPassword = prefs.getString("user_password", null)
+            val repository = AuthRepositoryImpl(applicationContext)
 
-            Log.i("LoginActivity", "Введено: '$email' / Сохранено: '$savedEmail'")
-
-            if (email != savedEmail || password != savedPassword) {
+            if (!repository.login(email, password)) {
                 etPassword.error = "Неверный email или пароль"
                 Toast.makeText(this, "Аккаунт не найден. Зарегистрируйтесь", Toast.LENGTH_SHORT).show()
-                Log.i("LoginActivity", "Ошибка входа: аккаунт не найден или пароль неверный")
+                Log.i("LoginActivity", "Ошибка входа: неверные данные")
                 return@setOnClickListener
             }
+
+            Toast.makeText(this, "Успешный вход!", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, LandingActivity::class.java))
+            finish()
 
             Toast.makeText(this, "Успешный вход!", Toast.LENGTH_SHORT).show()
             startActivity(Intent(this, LandingActivity::class.java))
