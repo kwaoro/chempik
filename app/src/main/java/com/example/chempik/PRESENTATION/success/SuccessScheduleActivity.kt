@@ -1,19 +1,32 @@
 package com.example.chempik.PRESENTATION.success
 
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
-import android.view.View
+import android.view.WindowManager
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.AppCompatButton
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.chempik.PRESENTATION.discover.DiscoverActivity
 import com.example.chempik.PRESENTATION.landing.LandingActivity
 import com.example.chempik.R
 import com.example.uikit2.R as UIKitR
-import android.os.Build
-import android.view.WindowManager
+import android.view.View
 class SuccessScheduleActivity : AppCompatActivity() {
+
+    companion object {
+        const val EXTRA_TITLE = "extra_title"
+        const val EXTRA_SUBTITLE = "extra_subtitle"
+        const val EXTRA_BUTTON_TEXT = "extra_button_text"
+        const val EXTRA_ACTION = "extra_action"      // ACTION_STATISTICS | ACTION_DISCOVER
+        const val EXTRA_CLOSE_TO_LANDING = "extra_close_to_landing"
+
+        const val ACTION_STATISTICS = "statistics"
+        const val ACTION_DISCOVER = "discover"
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,25 +44,40 @@ class SuccessScheduleActivity : AppCompatActivity() {
             insets
         }
 
-        // Текст библиотечной кнопки: здесь «Statistics», а не «Let's combat!»
-        findViewById<View>(R.id.btnStatisticsInclude)
-            .findViewById<androidx.appcompat.widget.AppCompatButton>(UIKitR.id.prbtn)
-            ?.text = "Statistics"
+        // Тексты: из Intent, с дефолтами под сценарий Schedule
+        findViewById<android.widget.TextView>(R.id.tvSuccessTitle).text =
+            intent.getStringExtra(EXTRA_TITLE) ?: "Published\nSuccessful"
+        findViewById<android.widget.TextView>(R.id.tvSuccessSubtitle).text =
+            intent.getStringExtra(EXTRA_SUBTITLE)
+                ?: "Wanna change/edit your scheduled game before it begins?"
 
-        // --- ЗАКРЫТЬ: возвращаемся на ландинг, чистя стек ---
+        // Текст библиотечной кнопки
+        findViewById<View>(R.id.btnStatisticsInclude)
+            .findViewById<AppCompatButton>(UIKitR.id.prbtn)
+            ?.text = intent.getStringExtra(EXTRA_BUTTON_TEXT) ?: "Statistics"
+
+        findViewById<View>(R.id.btnStatisticsInclude)
+            .findViewById<AppCompatButton>(UIKitR.id.prbtn)
+            ?.setOnClickListener {
+                Log.i("SuccessScheduleActivity", "Событие: кнопка оверлея")
+                when (intent.getStringExtra(EXTRA_ACTION) ?: ACTION_STATISTICS) {
+                    ACTION_DISCOVER -> startActivity(
+                        Intent(this, DiscoverActivity::class.java)
+                    )
+                    else -> Toast.makeText(this, "Statistics — в разработке", Toast.LENGTH_SHORT).show()
+                }
+            }
+
+        // --- ЗАКРЫТЬ: со Schedule — на лендинг с чисткой стека, с Combat Info — просто назад ---
         findViewById<View>(R.id.btnClose).setOnClickListener {
             Log.i("SuccessScheduleActivity", "Событие: Закрыть")
-            val intent = Intent(this, LandingActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+            if (intent.getBooleanExtra(EXTRA_CLOSE_TO_LANDING, true)) {
+                val intent = Intent(this, LandingActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+                }
+                startActivity(intent)
             }
-            startActivity(intent)
             finish()
-        }
-
-        // --- STATISTICS: пока заглушка ---
-        findViewById<View>(R.id.btnStatisticsContainer).setOnClickListener {
-            Log.i("SuccessScheduleActivity", "Событие: Statistics")
-            Toast.makeText(this, "Statistics — в разработке", Toast.LENGTH_SHORT).show()
         }
     }
 
