@@ -17,6 +17,7 @@ import com.example.chempik.R
 import com.example.uikit2.R as UIKitR
 import android.widget.ImageButton
 import com.example.chempik.PRESENTATION.discover.DiscoverActivity
+import com.example.chempik.PRESENTATION.statistics.StatisticsActivity
 
 class LandingActivity : AppCompatActivity() {
 
@@ -76,7 +77,7 @@ class LandingActivity : AppCompatActivity() {
 
         // Клик по карточкам
         setupCardClick(R.id.cardSchedule, "Schedule", goSchedule = true)
-        setupCardClick(R.id.cardStatistics, "Statistics")
+        setupCardClick(R.id.cardStatistics, "Statistics", goStatistics = true)
         setupCardClick(R.id.cardDiscover, "Discover Combats", goDiscover = true)
         setupCardClick(R.id.cardMessage, "Message Players")
 
@@ -101,7 +102,7 @@ class LandingActivity : AppCompatActivity() {
             openScheduleGame()
         }
         bottomBar.findViewById<View>(UIKitR.id.btnStatistics).setOnClickListener {
-            Toast.makeText(this, "Statistics — в разработке", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, StatisticsActivity::class.java))
         }
         bottomBar.findViewById<View>(UIKitR.id.btnDiscover).setOnClickListener {
             startActivity(Intent(this, DiscoverActivity::class.java))
@@ -150,13 +151,15 @@ class LandingActivity : AppCompatActivity() {
         cardId: Int,
         cardName: String,
         goSchedule: Boolean = false,
-        goDiscover: Boolean = false
+        goDiscover: Boolean = false,
+        goStatistics: Boolean = false
     ) {
         findViewById<View>(cardId).setOnClickListener {
             Log.i("LandingActivity", "Событие: Нажата карточка $cardName")
             when {
                 goSchedule -> startActivity(Intent(this, ScheduleGameActivity::class.java))
                 goDiscover -> startActivity(Intent(this, DiscoverActivity::class.java))
+                goStatistics -> startActivity(Intent(this, StatisticsActivity::class.java))
                 else -> Toast.makeText(this, "$cardName — в разработке", Toast.LENGTH_SHORT).show()
             }
         }

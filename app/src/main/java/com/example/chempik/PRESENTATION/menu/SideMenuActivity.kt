@@ -13,6 +13,7 @@ import com.example.chempik.R
 import com.example.chempik.DATA.repository.AuthRepositoryImpl
 import com.example.chempik.PRESENTATION.discover.DiscoverActivity
 import com.example.chempik.PRESENTATION.shedule.ScheduleGameActivity
+import com.example.chempik.PRESENTATION.statistics.StatisticsActivity
 
 class SideMenuActivity : AppCompatActivity() {
 
@@ -41,7 +42,11 @@ class SideMenuActivity : AppCompatActivity() {
             startActivity(Intent(this, ScheduleGameActivity::class.java))
         }
         setupItem(R.id.menuMyProfile, "My Profile")
-        setupItem(R.id.menuStatistics, "Statistics")
+
+        findViewById<View>(R.id.menuStatistics).setOnClickListener {
+            Log.i("SideMenuActivity", "Событие: Нажат пункт Statistics")
+            startActivity(Intent(this, StatisticsActivity::class.java))
+        }
         findViewById<View>(R.id.menuDiscover).setOnClickListener {
             Log.i("SideMenuActivity", "Событие: Нажат пункт DiscoverCombat")
             startActivity(Intent(this, DiscoverActivity::class.java))
@@ -72,9 +77,23 @@ class SideMenuActivity : AppCompatActivity() {
         }
     }
 
-    override fun onStart() { super.onStart(); Log.i("MenuActivity", "onStart вызван") }
-    override fun onResume() { super.onResume(); Log.i("MenuActivity", "onResume вызван") }
-    override fun onPause() { super.onPause(); Log.i("MenuActivity", "onPause вызван") }
-    override fun onStop() { super.onStop(); Log.i("MenuActivity", "onStop вызван") }
-    override fun onDestroy() { super.onDestroy(); Log.i("MenuActivity", "onDestroy вызван") }
+    override fun onStart() {
+        super.onStart(); Log.i("MenuActivity", "onStart вызван")
+    }
+
+    override fun onResume() {
+        super.onResume(); Log.i("MenuActivity", "onResume вызван")
+    }
+
+    override fun onPause() {
+        super.onPause(); Log.i("MenuActivity", "onPause вызван")
+    }
+
+    override fun onStop() {
+        super.onStop(); Log.i("MenuActivity", "onStop вызван")
+    }
+
+    override fun onDestroy() {
+        super.onDestroy(); Log.i("MenuActivity", "onDestroy вызван")
+    }
 }

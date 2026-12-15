@@ -18,6 +18,8 @@ import com.example.chempik.model.PopularPlayer
 import com.example.uikit2.R as UIKitR
 import com.example.chempik.PRESENTATION.shedule.ScheduleGameActivity
 import com.example.chempik.PRESENTATION.playerinfo.PlayerInfoActivity
+import com.example.chempik.PRESENTATION.statistics.StatisticsActivity
+
 class DiscoverActivity : AppCompatActivity() {
 
     // тестовые данные по макетам, пока не подключён сервер
@@ -74,7 +76,7 @@ class DiscoverActivity : AppCompatActivity() {
             startActivity(Intent(this, ScheduleGameActivity::class.java))
         }
         bottomBar.findViewById<View>(UIKitR.id.btnStatistics).setOnClickListener {
-            Toast.makeText(this, "Statistics — в разработке", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, StatisticsActivity::class.java))
         }
         bottomBar.findViewById<View>(UIKitR.id.btnDiscover).setOnClickListener {
         }
