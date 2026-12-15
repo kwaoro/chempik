@@ -14,5 +14,7 @@ data class PopularPlayer(
     val name: String,
     val echelon: String,
     val status: String,
-    val categories: String
+    val categories: String,
+    val earned: String? = null,
+    val staked: String? = null
 )

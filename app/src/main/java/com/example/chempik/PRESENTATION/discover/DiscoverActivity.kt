@@ -11,12 +11,13 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.example.chempik.PRESENTATION.combatinfo.CombatInfoActivity
 import com.example.chempik.R
 import com.example.chempik.model.Combat
 import com.example.chempik.model.PopularPlayer
 import com.example.uikit2.R as UIKitR
 import com.example.chempik.PRESENTATION.shedule.ScheduleGameActivity
-
+import com.example.chempik.PRESENTATION.playerinfo.PlayerInfoActivity
 class DiscoverActivity : AppCompatActivity() {
 
     // тестовые данные по макетам, пока не подключён сервер
@@ -128,14 +129,11 @@ class DiscoverActivity : AppCompatActivity() {
             }
 
             view.setOnClickListener {
-                Toast.makeText(
-                    this,
-                    "Откроем Combat Information для боя ${combat.id}",
-                    Toast.LENGTH_SHORT
-                ).show()
-                // когда появится экран, заменим на:
-                // startActivity(Intent(this, CombatInfoActivity::class.java).putExtra("combat_id", combat.id))
-            }
+                startActivity(
+                    Intent(this, CombatInfoActivity::class.java)
+                        .putExtra("combat_id", combat.id)
+                )
+                        }
             box.addView(view)
         }
     }
@@ -178,8 +176,17 @@ class DiscoverActivity : AppCompatActivity() {
 
             view.findViewById<TextView>(R.id.tvCategories).text = player.categories
 
+
             view.setOnClickListener {
-                Toast.makeText(this, "Откроем Player Information", Toast.LENGTH_SHORT).show()
+                startActivity(
+                    Intent(this, PlayerInfoActivity::class.java).apply {
+                        putExtra("player_name", player.name)
+                        putExtra("player_status", player.status)
+                        putExtra("player_echelon", player.echelon)
+                        putExtra("player_earned", player.earned)
+                        putExtra("player_staked", player.staked)
+                    }
+                )
             }
             box.addView(view)
         }

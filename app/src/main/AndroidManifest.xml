@@ -49,6 +49,9 @@
         <activity
             android:name=".PRESENTATION.combatinfo.CombatInfoActivity"
             android:exported="false" />
+        <activity
+            android:name=".PRESENTATION.playerinfo.PlayerInfoActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

@@ -40,7 +40,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:background="@drawable/bg_card_border"
+            android:background="@drawable/bg_comb_inf"
             android:clipChildren="false"
             android:orientation="vertical"
             android:padding="16dp">
