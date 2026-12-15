@@ -55,6 +55,9 @@
         <activity
             android:name=".PRESENTATION.statistics.StatisticsActivity"
             android:exported="false" />
+        <activity
+            android:name=".PRESENTATION.gameimage.GameImageActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

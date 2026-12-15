@@ -2,6 +2,7 @@ package com.example.chempik.PRESENTATION.combatinfo
 
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
@@ -9,6 +10,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.AppCompatButton
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.chempik.PRESENTATION.success.SuccessScheduleActivity
@@ -17,7 +19,7 @@ import com.example.uikit2.R as UIKitR
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
-import android.content.Intent
+
 class CombatInfoActivity : AppCompatActivity() {
 
     private data class Player(val name: String, val role: String)
@@ -32,6 +34,10 @@ class CombatInfoActivity : AppCompatActivity() {
 
     private var reminderChecked = true
 
+    // данные боя: приходят из Discover, пока нет сервера — с дефолтами
+    private var combatId: String = "0"
+    private var combatCategory: String = "image"
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_combat_info)
@@ -42,6 +48,9 @@ class CombatInfoActivity : AppCompatActivity() {
             view.setPadding(0, bars.top, 0, 0)
             insets
         }
+
+        combatId = intent.getStringExtra("combat_id") ?: "0"
+        combatCategory = intent.getStringExtra("combat_category") ?: "image"
 
         findViewById<ImageView>(R.id.btnBack).setOnClickListener { finish() }
 
@@ -104,7 +113,6 @@ class CombatInfoActivity : AppCompatActivity() {
         findViewById<View>(includeId).findViewById<TextView>(UIKitR.id.tvLabel).text = label
     }
 
-
     // select рисовался под белый фон — на розовой карточке перекрашиваем в белый
     private fun tuneSelectForPinkCard(includeId: Int) {
         val sel = findViewById<View>(includeId)
@@ -115,8 +123,6 @@ class CombatInfoActivity : AppCompatActivity() {
         sel.findViewById<View>(UIKitR.id.dateSelector)?.isClickable = false
         sel.findViewById<View>(UIKitR.id.dateSelector)?.isFocusable = false
     }
-
-
 
     private fun setTextOf(includeId: Int, text: String) {
         findViewById<View>(includeId).findViewById<TextView>(UIKitR.id.tvDate).text = text
@@ -174,7 +180,7 @@ class CombatInfoActivity : AppCompatActivity() {
 
     private fun setupJoinButton() {
         val box = findViewById<View>(R.id.boxJoin)
-        val btn = box.findViewById<androidx.appcompat.widget.AppCompatButton>(UIKitR.id.prbtn)
+        val btn = box.findViewById<AppCompatButton>(UIKitR.id.prbtn)
         btn.text = "Join Combat!"
         btn.setOnClickListener {
             startActivity(Intent(this, SuccessScheduleActivity::class.java).apply {
@@ -182,11 +188,11 @@ class CombatInfoActivity : AppCompatActivity() {
                 putExtra(SuccessScheduleActivity.EXTRA_SUBTITLE,
                     "Wanna know more information bout' this competition?")
                 putExtra(SuccessScheduleActivity.EXTRA_BUTTON_TEXT, "Discover combats")
-                putExtra(SuccessScheduleActivity.EXTRA_ACTION, SuccessScheduleActivity.ACTION_DISCOVER)
+                putExtra(SuccessScheduleActivity.EXTRA_ACTION, SuccessScheduleActivity.ACTION_START_GAME)
                 putExtra(SuccessScheduleActivity.EXTRA_CLOSE_TO_LANDING, false)
+                putExtra("combat_id", combatId)
+                putExtra("combat_category", combatCategory)
             })
         }
     }
-
-
 }
