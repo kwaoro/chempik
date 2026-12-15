@@ -7,7 +7,8 @@ data class Combat(
     val lvl2: Int?,
     val gameName: String,
     val status: String,
-    val price: String
+    val price: String,
+    val category: String = "image"
 )
 
 data class PopularPlayer(

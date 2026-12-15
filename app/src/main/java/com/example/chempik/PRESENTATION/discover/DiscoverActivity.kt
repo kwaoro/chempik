@@ -36,7 +36,8 @@ class DiscoverActivity : AppCompatActivity() {
     )
 
     private val latest = listOf(
-        Combat(5, "Bababa Dlina", "Yusuff Usman", null, "Avengers", "Open", "$3000"),
+        // боев с категорией Circle: на игру откроется GameCircleActivity
+        Combat(5, "Bababa Dlina", "Yusuff Usman", null, "Avengers", "Open", "$3000", category = "circle"),
         Combat(6, "Fatima Kadjen", "Tobi Dusube", null, "WWE", "Closed", "$1,000"),
         Combat(7, "Bababa Dlina", "Yusuff Usman", 2, "Modern Combat", "Active", "$100"),
         Combat(8, "Fatima Kadjen", "Tobi D...", null, "COD 2018", "Processing", "$1000")
@@ -133,9 +134,10 @@ class DiscoverActivity : AppCompatActivity() {
             view.setOnClickListener {
                 startActivity(
                     Intent(this, CombatInfoActivity::class.java)
-                        .putExtra("combat_id", combat.id)
+                        .putExtra("combat_id", combat.id.toString())
+                        .putExtra("combat_category", combat.category)
                 )
-                        }
+            }
             box.addView(view)
         }
     }

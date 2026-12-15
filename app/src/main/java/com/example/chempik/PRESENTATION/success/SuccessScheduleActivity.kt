@@ -13,6 +13,7 @@ import androidx.appcompat.widget.AppCompatButton
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.chempik.PRESENTATION.discover.DiscoverActivity
+import com.example.chempik.PRESENTATION.gamecircle.GameCircleActivity
 import com.example.chempik.PRESENTATION.gameimage.GameImageActivity
 import com.example.chempik.PRESENTATION.landing.LandingActivity
 import com.example.chempik.R
@@ -64,7 +65,7 @@ class SuccessScheduleActivity : AppCompatActivity() {
             subtitleView.visibility = View.GONE
         } else {
             subtitleView.visibility = View.VISIBLE
-            subtitleText.let { subtitleView.text = it }
+            subtitleView.text = subtitleText
         }
 
         // Текст библиотечной кнопки
@@ -97,13 +98,20 @@ class SuccessScheduleActivity : AppCompatActivity() {
             finish()
         }
 
-        // --- Автостарт боя: после оверлея через 2 секунды открываем игру (имитация старта без сервера) ---
+        // --- Автостарт боя: через 2 секунды открываем игру выбранной категории (имитация старта без сервера) ---
         if ((intent.getStringExtra(EXTRA_ACTION) ?: ACTION_STATISTICS) == ACTION_START_GAME) {
+            val target = if (intent.getStringExtra("combat_category") == "circle") {
+                GameCircleActivity::class.java
+            } else {
+                GameImageActivity::class.java
+            }
+            val combatId = intent.getStringExtra("combat_id")
+            val combatCategory = intent.getStringExtra("combat_category")
             startGameHandler.postDelayed({
                 startActivity(
-                    Intent(this, GameImageActivity::class.java)
-                        .putExtra("combat_id", intent.getStringExtra("combat_id"))
-                        .putExtra("combat_category", intent.getStringExtra("combat_category"))
+                    Intent(this, target)
+                        .putExtra("combat_id", combatId)
+                        .putExtra("combat_category", combatCategory)
                 )
                 finish()
             }, 2000)

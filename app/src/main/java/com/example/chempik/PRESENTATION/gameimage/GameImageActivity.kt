@@ -1,24 +1,26 @@
 package com.example.chempik.PRESENTATION.gameimage
 
+import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.chempik.PRESENTATION.success.SuccessScheduleActivity
 import com.example.chempik.R
 import com.example.uikit2.R as UIKitR
 import java.util.Locale
-import com.example.chempik.PRESENTATION.success.SuccessScheduleActivity
-import android.content.Intent
+
 class GameImageActivity : AppCompatActivity() {
 
     private val handler = Handler(Looper.getMainLooper())
     private var seconds = 0
     private var running = false
+    private var gameStarted = false
+    private var finished = false
 
     private val tick = object : Runnable {
         override fun run() {
@@ -42,29 +44,52 @@ class GameImageActivity : AppCompatActivity() {
 
         showTime()
 
-        // кнопка из uikit2: текст по макету — Surrender
+        // рандом картинки на игру — задание: «на каждую игру рандомно, у обоих игроков одинаковая»
+        val puzzleRes = listOf(R.drawable.puzzle_1, R.drawable.puzzle_2).random()
+        val puzzleView = findViewById<PuzzleGameView>(R.id.puzzleView)
+        puzzleView.setPuzzleImage(puzzleRes)
+
+        puzzleView.onGameStarted = {
+            gameStarted = true
+            running = true
+            handler.postDelayed(tick, 1000)
+        }
+        puzzleView.onGameFinished = {
+            finished = true
+            running = false
+            handler.removeCallbacks(tick)
+            openGameEnd()
+        }
+
         findViewById<AppCompatButton>(UIKitR.id.prbtn).apply {
             text = "Surrender"
             setOnClickListener {
-                running = false          // таймер встал — игра окончена
+                running = false
                 handler.removeCallbacks(tick)
-                startActivity(
-                    Intent(this@GameImageActivity, SuccessScheduleActivity::class.java).apply {
-                        putExtra(SuccessScheduleActivity.EXTRA_TITLE, "You Winner")
-                        putExtra(SuccessScheduleActivity.EXTRA_SUBTITLE, "")
-                        putExtra(SuccessScheduleActivity.EXTRA_BUTTON_TEXT, "Discover combats")
-                        putExtra(SuccessScheduleActivity.EXTRA_ACTION, SuccessScheduleActivity.ACTION_DISCOVER)
-                        putExtra(SuccessScheduleActivity.EXTRA_CLOSE_TO_LANDING, false)
-                    }
-                )
+                openGameEnd()
             }
         }
     }
 
+    private fun openGameEnd() {
+        startActivity(
+            Intent(this, SuccessScheduleActivity::class.java).apply {
+                putExtra(SuccessScheduleActivity.EXTRA_TITLE, "You Winner")
+                putExtra(SuccessScheduleActivity.EXTRA_SUBTITLE, "")
+                putExtra(SuccessScheduleActivity.EXTRA_BUTTON_TEXT, "Discover combats")
+                putExtra(SuccessScheduleActivity.EXTRA_ACTION, SuccessScheduleActivity.ACTION_DISCOVER)
+                putExtra(SuccessScheduleActivity.EXTRA_CLOSE_TO_LANDING, false)
+            }
+        )
+    }
+
     override fun onResume() {
         super.onResume()
-        running = true
-        handler.postDelayed(tick, 1000)
+        // таймер идёт только если игра началась и не закончена
+        if (gameStarted && !finished) {
+            running = true
+            handler.postDelayed(tick, 1000)
+        }
     }
 
     override fun onPause() {

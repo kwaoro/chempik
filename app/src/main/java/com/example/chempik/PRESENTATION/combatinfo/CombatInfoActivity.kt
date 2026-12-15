@@ -69,7 +69,8 @@ class CombatInfoActivity : AppCompatActivity() {
             "Hi players, here's the jerk: I need 6 solid gamers to join me on this quest " +
                     "playing NFS(Rivals 2) you all will be rewarded according to the yat positions, " +
                     "its hits and points. Ready for this challange? Let's rock!!!"
-        findViewById<TextView>(R.id.tvCategory).text = "Image"
+        findViewById<TextView>(R.id.tvCategory).text =
+            combatCategory.replaceFirstChar { it.uppercase() }
         findViewById<TextView>(R.id.tvPrize1).text = "$2000"
         findViewById<TextView>(R.id.tvPrize2).text = "$1000"
         findViewById<TextView>(R.id.tvPrize3).text = "$500"
