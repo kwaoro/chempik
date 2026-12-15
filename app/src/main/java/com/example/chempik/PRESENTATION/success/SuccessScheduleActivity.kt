@@ -1,19 +1,39 @@
 package com.example.chempik.PRESENTATION.success
 
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
-import android.view.View
+import android.view.WindowManager
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.AppCompatButton
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.chempik.PRESENTATION.discover.DiscoverActivity
+import com.example.chempik.PRESENTATION.gameimage.GameImageActivity
 import com.example.chempik.PRESENTATION.landing.LandingActivity
 import com.example.chempik.R
 import com.example.uikit2.R as UIKitR
-import android.os.Build
-import android.view.WindowManager
+import android.view.View
+
 class SuccessScheduleActivity : AppCompatActivity() {
+
+    companion object {
+        const val EXTRA_TITLE = "extra_title"
+        const val EXTRA_SUBTITLE = "extra_subtitle"
+        const val EXTRA_BUTTON_TEXT = "extra_button_text"
+        const val EXTRA_ACTION = "extra_action"      // ACTION_STATISTICS | ACTION_DISCOVER | ACTION_START_GAME
+        const val EXTRA_CLOSE_TO_LANDING = "extra_close_to_landing"
+
+        const val ACTION_STATISTICS = "statistics"
+        const val ACTION_DISCOVER = "discover"
+        const val ACTION_START_GAME = "start_game"
+    }
+
+    private val startGameHandler = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,26 +51,70 @@ class SuccessScheduleActivity : AppCompatActivity() {
             insets
         }
 
-        // Текст библиотечной кнопки: здесь «Statistics», а не «Let's combat!»
-        findViewById<View>(R.id.btnStatisticsInclude)
-            .findViewById<androidx.appcompat.widget.AppCompatButton>(UIKitR.id.prbtn)
-            ?.text = "Statistics"
+        // Тексты: из Intent, с дефолтами под сценарий Schedule
+        findViewById<View>(R.id.tvSuccessTitle).let { view ->
+            (view as android.widget.TextView).text =
+                intent.getStringExtra(EXTRA_TITLE) ?: "Published\nSuccessful"
+        }
 
-        // --- ЗАКРЫТЬ: возвращаемся на ландинг, чистя стек ---
+        // Подзаголовок: пустой — скрываем (сценарий Game End без подзаголовка)
+        val subtitleView = findViewById<android.widget.TextView>(R.id.tvSuccessSubtitle)
+        val subtitleText = intent.getStringExtra(EXTRA_SUBTITLE) ?: ""
+        if (subtitleText.isBlank()) {
+            subtitleView.visibility = View.GONE
+        } else {
+            subtitleView.visibility = View.VISIBLE
+            subtitleText.let { subtitleView.text = it }
+        }
+
+        // Текст библиотечной кнопки
+        findViewById<View>(R.id.btnStatisticsInclude)
+            .findViewById<AppCompatButton>(UIKitR.id.prbtn)
+            ?.text = intent.getStringExtra(EXTRA_BUTTON_TEXT) ?: "Statistics"
+
+        findViewById<View>(R.id.btnStatisticsInclude)
+            .findViewById<AppCompatButton>(UIKitR.id.prbtn)
+            ?.setOnClickListener {
+                Log.i("SuccessScheduleActivity", "Событие: кнопка оверлея")
+                when (intent.getStringExtra(EXTRA_ACTION) ?: ACTION_STATISTICS) {
+                    ACTION_DISCOVER, ACTION_START_GAME -> goDiscover()
+                    else -> Toast.makeText(this, "Statistics — в разработке", Toast.LENGTH_SHORT).show()
+                }
+            }
+
+        // --- ЗАКРЫТЬ: со Schedule — на лендинг с чисткой стека, во всех остальных сценариях — в Discover Combats ---
         findViewById<View>(R.id.btnClose).setOnClickListener {
             Log.i("SuccessScheduleActivity", "Событие: Закрыть")
-            val intent = Intent(this, LandingActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+            startGameHandler.removeCallbacksAndMessages(null)
+            if (intent.getBooleanExtra(EXTRA_CLOSE_TO_LANDING, true)) {
+                val intent = Intent(this, LandingActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+                }
+                startActivity(intent)
+            } else {
+                goDiscover()
             }
-            startActivity(intent)
             finish()
         }
 
-        // --- STATISTICS: пока заглушка ---
-        findViewById<View>(R.id.btnStatisticsContainer).setOnClickListener {
-            Log.i("SuccessScheduleActivity", "Событие: Statistics")
-            Toast.makeText(this, "Statistics — в разработке", Toast.LENGTH_SHORT).show()
+        // --- Автостарт боя: после оверлея через 2 секунды открываем игру (имитация старта без сервера) ---
+        if ((intent.getStringExtra(EXTRA_ACTION) ?: ACTION_STATISTICS) == ACTION_START_GAME) {
+            startGameHandler.postDelayed({
+                startActivity(
+                    Intent(this, GameImageActivity::class.java)
+                        .putExtra("combat_id", intent.getStringExtra("combat_id"))
+                        .putExtra("combat_category", intent.getStringExtra("combat_category"))
+                )
+                finish()
+            }, 2000)
         }
+    }
+
+    private fun goDiscover() {
+        startActivity(
+            Intent(this, DiscoverActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        )
     }
 
     override fun onStart() { super.onStart(); Log.i("SuccessScheduleActivity", "onStart вызван") }
